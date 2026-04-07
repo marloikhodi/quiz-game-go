@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
 
 type Question struct {
 	Text    string
@@ -14,6 +18,23 @@ type GameState struct {
 	Questions  []Question
 }
 
+func (this *GameState) Init() {
+	fmt.Println("Welcome!")
+	fmt.Println("Write your name:")
+
+	reader := bufio.NewReader(os.Stdin)
+	name, err := reader.ReadString('\n')
+
+	if err != nil {
+		panic("reading error")
+	}
+
+	this.PlayerName = name
+
+	fmt.Printf("Vamos ao jogo %s!", this.PlayerName)
+}
+
 func main() {
-	fmt.Println("")
+	game := &GameState{}
+	game.Init()
 }
